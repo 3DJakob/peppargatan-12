@@ -18,14 +18,14 @@ import {
 } from 'lucide-react';
 import './styles.css';
 
-import balconyHall from './balcony-hall.jpg';
-import balcony from './balcony.jpg';
-import bathroom from './bathroom.jpg';
-import bedroom from './bedroom.jpg';
-import hall from './hall.jpg';
-import office from './office.jpg';
-import kitchen from './kitchen.jpg';
-import livingroom from './livingroom.jpg';
+import balconyHall from './panoramas/balcony-hall.jpg';
+import balcony from './panoramas/balcony.jpg';
+import bathroom from './panoramas/bathroom.jpg';
+import bedroom from './panoramas/bedroom.jpg';
+import hall from './panoramas/hall.jpg';
+import office from './panoramas/office.jpg';
+import kitchen from './panoramas/kitchen.jpg';
+import livingroom from './panoramas/livingroom.jpg';
 
 const rooms = [
   {
@@ -127,7 +127,7 @@ function App() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="flex min-h-screen flex-col lg:grid lg:grid-cols-[320px_minmax(0,1fr)]">
-        <aside className="border-b border-border bg-white/86 px-5 py-5 backdrop-blur lg:border-b-0 lg:border-r">
+        <aside className="order-2 border-t border-border bg-white/86 px-4 py-4 backdrop-blur lg:order-none lg:border-r lg:border-t-0 lg:px-5 lg:py-5">
           <div className="flex items-center justify-between gap-4">
             <div>
               <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-md border border-border bg-white shadow-sm">
@@ -138,7 +138,7 @@ function App() {
             </div>
           </div>
 
-          <nav className="mt-6 grid grid-cols-2 gap-2 lg:grid-cols-1" aria-label="Rooms">
+          <nav className="mt-4 flex gap-2 overflow-x-auto pb-1 lg:mt-6 lg:grid lg:grid-cols-1 lg:overflow-visible lg:pb-0" aria-label="Rooms">
             {rooms.map((room) => {
               const Icon = room.icon;
               const isActive = room.id === activeId;
@@ -148,7 +148,7 @@ function App() {
                   type="button"
                   key={room.id}
                   onClick={() => setActiveId(room.id)}
-                  className={`group flex min-h-16 items-center gap-3 rounded-md border px-3 py-2 text-left transition ${
+                  className={`group flex min-h-16 w-[210px] shrink-0 items-center gap-3 rounded-md border px-3 py-2 text-left transition lg:w-auto ${
                     isActive
                       ? 'border-slate-950 bg-slate-950 text-white shadow-soft'
                       : 'border-border bg-white text-foreground hover:border-slate-300 hover:bg-slate-50'
@@ -174,7 +174,7 @@ function App() {
           </nav>
         </aside>
 
-        <section className="relative min-h-[calc(100vh-120px)] overflow-hidden bg-black lg:min-h-screen">
+        <section className="relative order-1 h-[100svh] min-h-[560px] overflow-hidden bg-black lg:order-none lg:min-h-screen">
           <TourViewer room={activeRoom} />
 
           <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start justify-between gap-3 p-4 sm:p-6">
